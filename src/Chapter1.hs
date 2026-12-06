@@ -663,9 +663,9 @@ aren't ready for this boss yet!
 -}
 firstDigit :: Int -> Int
 firstDigit n =
-  if div n 10 == 0
-  then n
-  else firstDigit (div n 10)
+  if div (abs n) 10 == 0
+  then abs n
+  else firstDigit (div (abs n) 10)
 
 
 {-
