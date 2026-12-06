@@ -209,9 +209,9 @@ So, the output in this example means that 'False' has type 'Bool'.
 > Try to guess first and then compare your expectations with GHCi output
 
 >>> :t True
-False :: Bool
->>> :t 'a'
 True :: Bool
+>>> :t 'a'
+'a' :: Char
 >>> :t 42
 42 :: Num a => a
 
@@ -491,7 +491,7 @@ Implement a function that returns the last digit of a given number.
 -}
 -- DON'T FORGET TO SPECIFY THE TYPE IN HERE
 lastDigit :: Int -> Int
-lastDigit n = mod n 10
+lastDigit n = mod (abs n) 10
 
 
 {- |
@@ -556,9 +556,9 @@ Casual reminder about adding top-level type signatures for all functions :)
 -}
 mid :: Int -> Int -> Int -> Int
 mid x y z
-  | x >= y && x < z = x
-  | y >= x && y < z = y
-  | z >= y && z < x = z
+  | x >= y && x <= z || x <= y && x > z = x
+  | y >= x && y <= z || y <= x && y > z = y
+  | z >= x && z <= y || z <= x && z > y = z
 
 {- |
 =⚔️= Task 8
@@ -639,8 +639,8 @@ specifying complex expressions.
 
 sumLast2 :: Int -> Int
 sumLast2 n =
-  let tens = mod (div n 10) 10
-      unit = mod n 10
+  let tens = mod (div (abs n) 10) 10
+      unit = mod (abs n) 10
   in tens + unit
 
 
@@ -663,9 +663,9 @@ aren't ready for this boss yet!
 -}
 firstDigit :: Int -> Int
 firstDigit n =
-  if div n 10 == 0
-  then n
-  else firstDigit (div n 10)
+  if div (abs n) 10 == 0
+  then abs n
+  else firstDigit (div (abs n) 10)
 
 
 {-
